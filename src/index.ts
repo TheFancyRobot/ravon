@@ -14,6 +14,16 @@ export {
   makeGhCli
 } from "./gh/GhCli.ts"
 export type { GhCallOptions, GhCliError, GhCliService, GhTextError } from "./gh/GhCli.ts"
+export {
+  GhRepoService,
+  GhRepoServiceLive,
+  NotGitRepositoryError,
+  RepoPayloadError,
+  RepoResolveError,
+  ghRepoServiceLayer,
+  makeGhRepoService
+} from "./gh/GhRepoService.ts"
+export type { GhRepoServiceShape, RepoDiscoveryError, RepoIdentity } from "./gh/GhRepoService.ts"
 export { checkGhAuth, checkGhInstalled, checkGhRepoView } from "./gh/GhPreflight.ts"
 export type { PreflightResult } from "./gh/GhPreflight.ts"
 export { checkGitRepo } from "./git/GitService.ts"

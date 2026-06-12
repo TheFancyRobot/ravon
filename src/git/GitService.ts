@@ -11,9 +11,12 @@ export interface GitCheckResult {
   readonly detail: string
 }
 
-/** True when the current working directory is inside a git work tree. */
-export const checkGitRepo = (run: CommandRunner): Effect.Effect<GitCheckResult> =>
-  run(["git", "rev-parse", "--is-inside-work-tree"]).pipe(
+/** True when the (optionally given) working directory is inside a git work tree. */
+export const checkGitRepo = (
+  run: CommandRunner,
+  options?: { readonly cwd?: string | undefined }
+): Effect.Effect<GitCheckResult> =>
+  run(["git", "rev-parse", "--is-inside-work-tree"], { cwd: options?.cwd }).pipe(
     Effect.map((result) => {
       if (result.exitCode === 127) {
         return { ok: false, detail: "git is not installed or not on PATH." }
