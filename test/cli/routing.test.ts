@@ -1,8 +1,18 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
-import { USAGE, run } from "../../src/cli/main.ts"
+import { USAGE, run, type RunDeps } from "../../src/cli/main.ts"
+import type { CommandRunner } from "../../src/proc/CommandRunner.ts"
 
-const exec = (argv: ReadonlyArray<string>) => Effect.runSync(run(argv))
+/** Healthy-environment mock so routing tests do not depend on the host. */
+const healthyRunner: CommandRunner = (argv) =>
+  Effect.succeed({
+    exitCode: 0,
+    stdout: argv[0] === "git" ? "true" : "gh-ok",
+    stderr: ""
+  })
+
+const exec = (argv: ReadonlyArray<string>, deps: RunDeps = { runner: healthyRunner }) =>
+  Effect.runSync(run(argv, deps))
 
 describe("run (parse + route)", () => {
   test("--help prints usage on stdout and exits 0", () => {
@@ -51,7 +61,8 @@ describe("run (parse + route)", () => {
     expect(output.exitCode).toBe(0)
     expect(output.stderr).toBeNull()
     const parsed = JSON.parse(output.stdout ?? "")
-    expect(parsed).toMatchObject({ command: "doctor", status: "not_implemented" })
+    expect(parsed).toMatchObject({ command: "doctor", status: "ok" })
+    expect(Array.isArray(parsed.checks)).toBe(true)
   })
 
   test("invalid PR number exits 1 with actionable stderr and usage", () => {

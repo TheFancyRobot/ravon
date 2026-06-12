@@ -5,7 +5,7 @@ contract_version: 1
 title: Implement doctor command and preflight checks
 step_id: STEP-01-03
 phase: '[[02_Phases/Phase_01_foundation_and_cli_core/Phase|Phase 01 foundation and cli core]]'
-status: planned
+status: done
 owner: ''
 created: '2026-06-12'
 updated: '2026-06-12'
@@ -44,10 +44,10 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Agent-Managed Snapshot
 
 <!-- AGENT-START:step-agent-managed-snapshot -->
-- Status: planned
+- Status: done
 - Current owner: 
 - Last touched: 2026-06-12
-- Next action: Read [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_03_implement-doctor-command-and-preflight-checks/Execution_Brief|Execution Brief]] and [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_03_implement-doctor-command-and-preflight-checks/Validation_Plan|Validation Plan]].
+- Next action: none for this step; continue with [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_04_implement-ghcli-safe-process-wrapper|STEP-01-04 Implement GhCli safe process wrapper]].
 <!-- AGENT-END:step-agent-managed-snapshot -->
 
 ## Human Notes
@@ -57,7 +57,7 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Session History
 
 <!-- AGENT-START:step-session-history -->
-- No sessions yet.
+- [[05_Sessions/Session_2026-06-12_step-01-03-doctor-preflight|Session 2026-06-12 STEP-01-03 doctor preflight]] — implemented and validated; step done.
 <!-- AGENT-END:step-session-history -->
 
 ## Related Notes
