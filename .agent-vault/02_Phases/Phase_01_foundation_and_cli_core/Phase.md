@@ -82,7 +82,7 @@ Use this note for a bounded phase. Keep it focused, link outward, and avoid dupl
 ## Steps
 
 <!-- AGENT-START:phase-steps -->
-- [ ] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project|STEP-01-01 Scaffold Bun TypeScript Effect project]]
+- [x] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project|STEP-01-01 Scaffold Bun TypeScript Effect project]]
 - [ ] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_02_build-cli-parser-and-command-routing|STEP-01-02 Build CLI parser and command routing]]
 - [ ] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_03_implement-doctor-command-and-preflight-checks|STEP-01-03 Implement doctor command and preflight checks]]
 - [ ] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_04_implement-ghcli-safe-process-wrapper|STEP-01-04 Implement GhCli safe process wrapper]]

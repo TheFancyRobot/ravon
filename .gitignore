@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Ravon runtime artifacts (reports, caches)
+.ravon/
+
+# Logs and OS noise
+*.log
+.DS_Store

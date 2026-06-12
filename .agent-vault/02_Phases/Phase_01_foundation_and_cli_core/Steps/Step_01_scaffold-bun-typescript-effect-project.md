@@ -5,12 +5,13 @@ contract_version: 1
 title: Scaffold Bun TypeScript Effect project
 step_id: STEP-01-01
 phase: '[[02_Phases/Phase_01_foundation_and_cli_core/Phase|Phase 01 foundation and cli core]]'
-status: planned
+status: done
 owner: ''
 created: '2026-06-12'
 updated: '2026-06-12'
 depends_on: []
-related_sessions: []
+related_sessions:
+  - '[[05_Sessions/Session_2026-06-12_step-01-01-scaffold|SESSION-2026-06-12-01]]'
 related_bugs: []
 tags:
   - agent-vault
@@ -43,10 +44,10 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Agent-Managed Snapshot
 
 <!-- AGENT-START:step-agent-managed-snapshot -->
-- Status: planned
+- Status: done
 - Current owner: 
 - Last touched: 2026-06-12
-- Next action: Read [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project/Execution_Brief|Execution Brief]] and [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project/Validation_Plan|Validation Plan]].
+- Next action: None; step complete. See [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project/Outcome|Outcome]] for evidence. Continue with STEP-01-02.
 <!-- AGENT-END:step-agent-managed-snapshot -->
 
 ## Human Notes
@@ -56,7 +57,7 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Session History
 
 <!-- AGENT-START:step-session-history -->
-- No sessions yet.
+- [[05_Sessions/Session_2026-06-12_step-01-01-scaffold|SESSION-2026-06-12-01]] - Scaffolded project skeleton; all validation passed.
 <!-- AGENT-END:step-session-history -->
 
 ## Related Notes

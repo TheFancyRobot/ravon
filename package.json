@@ -1,0 +1,18 @@
+{
+  "name": "ravon",
+  "version": "0.1.0",
+  "description": "Local-first GitHub PR review CLI built on Bun + TypeScript + Effect.",
+  "type": "module",
+  "module": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "effect": "^3.14.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.8.0"
+  }
+}
