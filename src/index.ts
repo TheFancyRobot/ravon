@@ -24,6 +24,18 @@ export {
   makeGhRepoService
 } from "./gh/GhRepoService.ts"
 export type { GhRepoServiceShape, RepoDiscoveryError, RepoIdentity } from "./gh/GhRepoService.ts"
+export {
+  GhPrService,
+  GhPrServiceLive,
+  InvalidPrNumberError,
+  PR_VIEW_FIELDS,
+  PrFetchError,
+  PrPayloadError,
+  ghPrServiceLayer,
+  makeGhPrService
+} from "./gh/GhPrService.ts"
+export type { GhPrServiceShape, PrMetadataError, PrMetadataResult } from "./gh/GhPrService.ts"
+export type { GhPrMetadata } from "./domain/types.ts"
 export { checkGhAuth, checkGhInstalled, checkGhRepoView } from "./gh/GhPreflight.ts"
 export type { PreflightResult } from "./gh/GhPreflight.ts"
 export { checkGitRepo } from "./git/GitService.ts"

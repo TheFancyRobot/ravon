@@ -1,0 +1,20 @@
+{
+  "additions": 120,
+  "author": {
+    "id": "U_abc123",
+    "is_bot": false,
+    "login": "octocat",
+    "name": "Mona Lisa Octocat"
+  },
+  "baseRefName": "main",
+  "changedFiles": 5,
+  "createdAt": "2026-06-01T12:34:56Z",
+  "deletions": 34,
+  "headRefName": "feature/login-form",
+  "isDraft": false,
+  "number": 42,
+  "state": "OPEN",
+  "title": "Add login form validation",
+  "updatedAt": "2026-06-10T08:00:00Z",
+  "url": "https://github.com/acme/ravon/pull/42"
+}
