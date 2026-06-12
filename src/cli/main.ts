@@ -1,26 +1,54 @@
 /**
- * Ravon CLI entry point.
+ * Ravon CLI entry point: argv parsing and command routing (STEP-01-02).
  *
- * Placeholder scaffold for STEP-01-01: exposes an importable Effect program
- * so tests can exercise the entry point without spawning a process.
- * Command parsing and routing arrive in STEP-01-02.
- *
- * Output contract: machine-readable output (e.g. `--json`) must keep stdout
- * JSON-only; all diagnostics go to stderr.
+ * Output contract: machine-readable modes (`--json`) keep stdout JSON-only;
+ * all diagnostics go to stderr. Usage errors exit non-zero with actionable
+ * stderr messages. No GitHub access happens here yet (Phase 02).
  */
 import { Effect } from "effect"
+import { CLI_NAME, CliArgsError, USAGE, parseArgs, type ParsedCommand } from "./args.ts"
+import { doctor } from "./commands/doctor.ts"
+import type { CommandOutput } from "./commands/output.ts"
+import { reviewPr } from "./commands/review-pr.ts"
 
-export const CLI_NAME = "ravon"
+export { CLI_NAME, CliArgsError, USAGE, parseArgs }
+export type { CommandOutput, ParsedCommand }
+
+/** Route a parsed command to its handler. */
+export const route = (command: ParsedCommand): Effect.Effect<CommandOutput> => {
+  switch (command._tag) {
+    case "Help":
+      return Effect.succeed({ stdout: USAGE, stderr: null, exitCode: 0 })
+    case "Doctor":
+      return doctor({ json: command.json })
+    case "ReviewPr":
+      return reviewPr({
+        prNumber: command.prNumber,
+        mode: command.mode,
+        dump: command.dump
+      })
+  }
+}
 
 /**
- * Placeholder CLI program. Succeeds with the CLI name and writes a
- * diagnostic line to stderr only, keeping stdout clean.
+ * Full CLI program: parse argv, route, and render usage errors to stderr
+ * with exit code 1. Never fails; failures become a CommandOutput.
  */
-export const program: Effect.Effect<string> = Effect.sync(() => {
-  console.error(`${CLI_NAME}: CLI scaffold placeholder (commands arrive in a later step)`)
-  return CLI_NAME
-})
+export const run = (argv: ReadonlyArray<string>): Effect.Effect<CommandOutput> =>
+  parseArgs(argv).pipe(
+    Effect.flatMap(route),
+    Effect.catchTag("CliArgsError", (error) =>
+      Effect.succeed<CommandOutput>({
+        stdout: null,
+        stderr: `${CLI_NAME}: ${error.message}\n\n${USAGE}`,
+        exitCode: 1
+      })
+    )
+  )
 
 if (import.meta.main) {
-  Effect.runSync(program)
+  const output = Effect.runSync(run(process.argv.slice(2)))
+  if (output.stdout !== null) console.log(output.stdout)
+  if (output.stderr !== null) console.error(output.stderr)
+  process.exitCode = output.exitCode
 }

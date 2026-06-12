@@ -5,13 +5,14 @@ contract_version: 1
 title: Build CLI parser and command routing
 step_id: STEP-01-02
 phase: '[[02_Phases/Phase_01_foundation_and_cli_core/Phase|Phase 01 foundation and cli core]]'
-status: planned
+status: done
 owner: ''
 created: '2026-06-12'
 updated: '2026-06-12'
 depends_on:
   - '[[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_01_scaffold-bun-typescript-effect-project|Step 01 scaffold-bun-typescript-effect-project]]'
-related_sessions: []
+related_sessions:
+  - '[[05_Sessions/Session_2026-06-12_step-01-02-cli-parser|Session 2026-06-12 STEP-01-02 CLI parser]]'
 related_bugs: []
 tags:
   - agent-vault
@@ -44,10 +45,10 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Agent-Managed Snapshot
 
 <!-- AGENT-START:step-agent-managed-snapshot -->
-- Status: planned
+- Status: done
 - Current owner: 
 - Last touched: 2026-06-12
-- Next action: Read [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_02_build-cli-parser-and-command-routing/Execution_Brief|Execution Brief]] and [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_02_build-cli-parser-and-command-routing/Validation_Plan|Validation Plan]].
+- Next action: None for this step. Validation evidence is in [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_02_build-cli-parser-and-command-routing/Outcome|Outcome]]; continue with STEP-01-03.
 <!-- AGENT-END:step-agent-managed-snapshot -->
 
 ## Human Notes
@@ -57,7 +58,7 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Session History
 
 <!-- AGENT-START:step-session-history -->
-- No sessions yet.
+- [[05_Sessions/Session_2026-06-12_step-01-02-cli-parser|Session 2026-06-12 STEP-01-02 CLI parser]] — implemented and validated this step (complete).
 <!-- AGENT-END:step-session-history -->
 
 ## Related Notes
