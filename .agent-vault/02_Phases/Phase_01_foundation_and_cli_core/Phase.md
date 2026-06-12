@@ -4,7 +4,7 @@ template_version: 2
 contract_version: 1
 title: Foundation and CLI Core
 phase_id: PHASE-01
-status: active
+status: done
 owner: ''
 created: '2026-06-12'
 updated: '2026-06-12'
@@ -47,15 +47,15 @@ Use this note for a bounded phase. Keep it focused, link outward, and avoid dupl
 
 ## Acceptance Criteria
 
-- [ ] Scope is concrete and linked to the right durable notes.
-- [ ] Step notes exist for the first executable work units.
-- [ ] Validation and documentation expectations are explicit.
+- [x] Scope is concrete and linked to the right durable notes.
+- [x] Step notes exist for the first executable work units.
+- [x] Validation and documentation expectations are explicit.
 
 ## Linear Context
 
 <!-- AGENT-START:phase-linear-context -->
 - Previous phase: none.
-- Current phase status: planned
+- Current phase status: done (all five steps complete as of 2026-06-12)
 - Next phase: not planned yet.
 <!-- AGENT-END:phase-linear-context -->
 
@@ -86,7 +86,7 @@ Use this note for a bounded phase. Keep it focused, link outward, and avoid dupl
 - [x] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_02_build-cli-parser-and-command-routing|STEP-01-02 Build CLI parser and command routing]]
 - [x] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_03_implement-doctor-command-and-preflight-checks|STEP-01-03 Implement doctor command and preflight checks]]
 - [x] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_04_implement-ghcli-safe-process-wrapper|STEP-01-04 Implement GhCli safe process wrapper]]
-- [ ] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_05_document-cli-core-constraints-and-defaults|STEP-01-05 Document CLI core constraints and defaults]]
+- [x] [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_05_document-cli-core-constraints-and-defaults|STEP-01-05 Document CLI core constraints and defaults]]
 <!-- AGENT-END:phase-steps -->
 
 ## Notes
@@ -124,10 +124,10 @@ Create the initial Bun + TypeScript + Effect project skeleton and a working CLI 
 
 ### Acceptance Criteria
 
-- [ ] `bun install`, `bun test`, and `bun run typecheck` are available as project commands.
-- [ ] `ravon doctor` command exists and reports local readiness checks.
-- [ ] `GhCli` exposes text/json methods that accept argument arrays and never shell-interpolate user input.
-- [ ] Errors are actionable for missing gh, unauthenticated gh, and non-git directories.
+- [x] `bun install`, `bun test`, and `bun run typecheck` are available as project commands.
+- [x] `ravon doctor` command exists and reports local readiness checks.
+- [x] `GhCli` exposes text/json methods that accept argument arrays and never shell-interpolate user input.
+- [x] Errors are actionable for missing gh, unauthenticated gh, and non-git directories.
 
 ### Pressure-Test Notes
 

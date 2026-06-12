@@ -33,7 +33,7 @@ Commands:
   ${CLI_NAME} <pr-number> [--json | --markdown] [--dump]
                          Review a pull request by number (fetching arrives in Phase 02)
   ${CLI_NAME} doctor [--json]
-                         Check local environment readiness (checks arrive in STEP-01-03)
+                         Check local environment readiness
 
 Flags:
   --json                 Machine-readable output: stdout is JSON only
