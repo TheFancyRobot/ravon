@@ -15,6 +15,36 @@
  * number, title, url, state, refs, author, draft state,
  * additions/deletions/changedFiles, and timestamps where available.
  */
+/**
+ * One changed file in a PR, fetched via
+ * `gh api repos/{owner}/{repo}/pulls/{number}/files --paginate`.
+ *
+ * All string content (paths, urls, patch) is untrusted GitHub/PR data and is
+ * display/input only — it must never be executed or shell-interpolated.
+ */
+export interface GhPrFile {
+  /** Path of the file in the PR head (untrusted display/input only). */
+  readonly filename: string
+  /** Change status: "added", "removed", "modified", "renamed", "copied", "changed", "unchanged". */
+  readonly status: string
+  /** Lines added in this file. */
+  readonly additions: number
+  /** Lines deleted in this file. */
+  readonly deletions: number
+  /** Total line changes (additions + deletions). */
+  readonly changes: number
+  /** Blob SHA of the file at the PR head, when provided. */
+  readonly sha: string | null
+  /** Web URL of the blob at the PR head, when provided. */
+  readonly blobUrl: string | null
+  /** Raw content URL of the file at the PR head, when provided. */
+  readonly rawUrl: string | null
+  /** Unified-diff snippet for this file; null for binary/very large files. */
+  readonly patch: string | null
+  /** Previous path when status is "renamed"; null otherwise. */
+  readonly previousFilename: string | null
+}
+
 export interface GhPrMetadata {
   /** PR number within the repository. */
   readonly number: number

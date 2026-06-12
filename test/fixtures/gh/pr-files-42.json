@@ -1,0 +1,66 @@
+[
+  [
+    {
+      "sha": "aa11bb22cc33dd44ee55ff6600112233445566aa",
+      "filename": "src/login/form.ts",
+      "status": "modified",
+      "additions": 40,
+      "deletions": 10,
+      "changes": 50,
+      "blob_url": "https://github.com/acme/ravon/blob/abc123/src/login/form.ts",
+      "raw_url": "https://github.com/acme/ravon/raw/abc123/src/login/form.ts",
+      "contents_url": "https://api.github.com/repos/acme/ravon/contents/src/login/form.ts?ref=abc123",
+      "patch": "@@ -1,4 +1,6 @@\n-old line\n+new line\n+another new line"
+    },
+    {
+      "sha": "bb22cc33dd44ee55ff6600112233445566aabb11",
+      "filename": "src/login/validate.ts",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "blob_url": "https://github.com/acme/ravon/blob/abc123/src/login/validate.ts",
+      "raw_url": "https://github.com/acme/ravon/raw/abc123/src/login/validate.ts",
+      "contents_url": "https://api.github.com/repos/acme/ravon/contents/src/login/validate.ts?ref=abc123",
+      "patch": "@@ -0,0 +1,60 @@\n+export const validate = () => true"
+    },
+    {
+      "sha": "cc33dd44ee55ff6600112233445566aabb11cc22",
+      "filename": "src/login/new-name.ts",
+      "status": "renamed",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/acme/ravon/blob/abc123/src/login/new-name.ts",
+      "raw_url": "https://github.com/acme/ravon/raw/abc123/src/login/new-name.ts",
+      "contents_url": "https://api.github.com/repos/acme/ravon/contents/src/login/new-name.ts?ref=abc123",
+      "patch": "@@ -1 +1 @@\n-old\n+new",
+      "previous_filename": "src/login/old-name.ts"
+    }
+  ],
+  [
+    {
+      "sha": "dd44ee55ff6600112233445566aabb11cc22dd33",
+      "filename": "assets/logo.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/acme/ravon/blob/abc123/assets/logo.png",
+      "raw_url": "https://github.com/acme/ravon/raw/abc123/assets/logo.png",
+      "contents_url": "https://api.github.com/repos/acme/ravon/contents/assets/logo.png?ref=abc123"
+    },
+    {
+      "sha": null,
+      "filename": "docs/removed.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 18,
+      "changes": 18,
+      "blob_url": "https://github.com/acme/ravon/blob/def456/docs/removed.md",
+      "raw_url": "https://github.com/acme/ravon/raw/def456/docs/removed.md",
+      "contents_url": "https://api.github.com/repos/acme/ravon/contents/docs/removed.md?ref=def456",
+      "patch": "@@ -1,18 +0,0 @@\n-gone"
+    }
+  ]
+]

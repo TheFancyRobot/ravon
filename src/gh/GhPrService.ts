@@ -1,5 +1,6 @@
 /**
- * PR metadata fetch via `gh pr view` (STEP-02-02).
+ * PR metadata fetch via `gh pr view` (STEP-02-02) and changed-file listing
+ * via `gh api .../pulls/:pr/files --paginate` (STEP-02-03).
  *
  * Fetches the exact PR field list needed for raw metadata and the future
  * PullRequestSummary: number, title, url, state, base/head refs, author,
@@ -17,7 +18,7 @@
 import { Context, Data, Effect, Layer, Schema } from "effect"
 import type { CommandRunner } from "../proc/CommandRunner.ts"
 import { bunCommandRunner } from "../proc/CommandRunner.ts"
-import type { GhPrMetadata } from "../domain/types.ts"
+import type { GhPrFile, GhPrMetadata } from "../domain/types.ts"
 import type { GhCliError, GhCliService } from "./GhCli.ts"
 import { GhCli, makeGhCli } from "./GhCli.ts"
 
@@ -71,7 +72,50 @@ export class PrPayloadError extends Data.TaggedError("PrPayloadError")<{
   }
 }
 
+/** The repo owner/name contains characters that are not valid on GitHub. */
+export class InvalidRepoIdentityError extends Data.TaggedError("InvalidRepoIdentityError")<{
+  readonly field: "owner" | "name"
+  readonly value: string
+}> {
+  override get message(): string {
+    return (
+      `Invalid repository ${this.field}: ${JSON.stringify(this.value)}. ` +
+      "Expected a GitHub-style identifier (letters, digits, hyphens; repo names may also contain dots and underscores)."
+    )
+  }
+}
+
+/** `gh api .../pulls/:pr/files` failed — PR missing, no access, gh unauthenticated, etc. */
+export class PrFilesFetchError extends Data.TaggedError("PrFilesFetchError")<{
+  readonly prNumber: number
+  readonly cause: GhCliError
+}> {
+  override get message(): string {
+    return (
+      `Could not fetch the changed files of PR #${this.prNumber} via \`gh api\`. ` +
+      "Check that the PR exists in this repository and that `gh auth status` succeeds. " +
+      `Underlying error: ${this.cause.message}`
+    )
+  }
+}
+
+/** `gh api .../pulls/:pr/files` succeeded but the payload fails schema validation. */
+export class PrFilesPayloadError extends Data.TaggedError("PrFilesPayloadError")<{
+  readonly prNumber: number
+  readonly issue: string
+}> {
+  override get message(): string {
+    return `gh api pull files for PR #${this.prNumber} returned an unexpected payload shape: ${this.issue}`
+  }
+}
+
 export type PrMetadataError = InvalidPrNumberError | PrFetchError | PrPayloadError
+
+export type PrFilesError =
+  | InvalidPrNumberError
+  | InvalidRepoIdentityError
+  | PrFilesFetchError
+  | PrFilesPayloadError
 
 /**
  * Raw shape of `gh pr view --json <PR_VIEW_FIELDS>`. Missing/null-prone gh
@@ -95,10 +139,50 @@ const GhPrViewPayload = Schema.Struct({
 
 const decodePayload = Schema.decodeUnknownEither(GhPrViewPayload)
 
+/**
+ * Raw shape of one entry from `gh api repos/{owner}/{repo}/pulls/{n}/files`.
+ * `patch` is absent for binary/very large files; `previous_filename` only
+ * appears for renames; sha/url fields are kept defensively optional.
+ */
+const GhPrFileEntry = Schema.Struct({
+  filename: Schema.String,
+  status: Schema.String,
+  additions: Schema.Number,
+  deletions: Schema.Number,
+  changes: Schema.Number,
+  sha: Schema.optional(Schema.NullOr(Schema.String)),
+  blob_url: Schema.optional(Schema.NullOr(Schema.String)),
+  raw_url: Schema.optional(Schema.NullOr(Schema.String)),
+  patch: Schema.optional(Schema.NullOr(Schema.String)),
+  previous_filename: Schema.optional(Schema.NullOr(Schema.String))
+})
+
+/** `gh api --paginate --slurp` wraps each response page in an outer array. */
+const GhPrFilesPages = Schema.Array(Schema.Array(GhPrFileEntry))
+
+const decodeFilesPages = Schema.decodeUnknownEither(GhPrFilesPages)
+
 /** Typed metadata plus the verbatim gh payload for caching/dump mode. */
 export interface PrMetadataResult {
   readonly metadata: GhPrMetadata
   /** Raw parsed JSON exactly as gh returned it (for `.ravon/cache/gh/` later). */
+  readonly raw: unknown
+}
+
+/** Repository coordinates for `gh api` paths (subset of RepoIdentity). */
+export interface PrFilesRepo {
+  readonly owner: string
+  readonly name: string
+}
+
+/** Typed changed-file list plus the verbatim gh payload for caching/dump mode. */
+export interface PrFilesResult {
+  /** All changed files across every page, in API order. */
+  readonly files: ReadonlyArray<GhPrFile>
+  /**
+   * Raw parsed JSON exactly as gh returned it — an array of response pages,
+   * each page an array of raw file objects (for `.ravon/cache/gh/` later).
+   */
   readonly raw: unknown
 }
 
@@ -111,6 +195,16 @@ export interface GhPrServiceShape {
     prNumber: number,
     options?: { readonly cwd?: string | undefined }
   ) => Effect.Effect<PrMetadataResult, PrMetadataError>
+  /**
+   * Validate inputs, then fetch every changed file of the PR via
+   * `gh api repos/{owner}/{name}/pulls/{n}/files --paginate --slurp`,
+   * flattening all pages into one schema-validated list.
+   */
+  readonly fetchPrFiles: (
+    repo: PrFilesRepo,
+    prNumber: number,
+    options?: { readonly cwd?: string | undefined }
+  ) => Effect.Effect<PrFilesResult, PrFilesError>
 }
 
 export class GhPrService extends Context.Tag("ravon/GhPrService")<
@@ -120,6 +214,21 @@ export class GhPrService extends Context.Tag("ravon/GhPrService")<
 
 const isValidPrNumber = (value: number): boolean =>
   Number.isSafeInteger(value) && value > 0
+
+/**
+ * GitHub owner logins: letters, digits, hyphens (no leading/trailing hyphen).
+ * Deliberately strict — owner/name are untrusted and are embedded in the
+ * `gh api` path, so anything containing `/`, `.`, `?`, etc. is rejected.
+ */
+const OWNER_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/
+
+/** GitHub repo names: letters, digits, dots, hyphens, underscores; not "." or "..". */
+const REPO_NAME_PATTERN = /^[A-Za-z0-9._-]+$/
+
+const isValidOwner = (value: string): boolean => OWNER_PATTERN.test(value)
+
+const isValidRepoName = (value: string): boolean =>
+  REPO_NAME_PATTERN.test(value) && value !== "." && value !== ".."
 
 /** Build the PR metadata service from an injectable GhCli. */
 export const makeGhPrService = (gh: GhCliService): GhPrServiceShape => {
@@ -161,7 +270,48 @@ export const makeGhPrService = (gh: GhCliService): GhPrServiceShape => {
       )
   }
 
-  return { fetchPrMetadata }
+  const fetchPrFiles: GhPrServiceShape["fetchPrFiles"] = (repo, prNumber, options) => {
+    if (!isValidPrNumber(prNumber)) {
+      return Effect.fail(new InvalidPrNumberError({ input: prNumber }))
+    }
+    if (!isValidOwner(repo.owner)) {
+      return Effect.fail(new InvalidRepoIdentityError({ field: "owner", value: repo.owner }))
+    }
+    if (!isValidRepoName(repo.name)) {
+      return Effect.fail(new InvalidRepoIdentityError({ field: "name", value: repo.name }))
+    }
+    // --paginate follows Link headers across every page; --slurp wraps the
+    // pages into a single JSON array so stdout stays one parseable document.
+    const endpoint = `repos/${repo.owner}/${repo.name}/pulls/${String(prNumber)}/files`
+    return gh
+      .json(["api", endpoint, "--paginate", "--slurp"], { cwd: options?.cwd })
+      .pipe(
+        Effect.mapError((cause) => new PrFilesFetchError({ prNumber, cause })),
+        Effect.flatMap((raw): Effect.Effect<PrFilesResult, PrFilesPayloadError> => {
+          const decoded = decodeFilesPages(raw)
+          if (decoded._tag === "Left") {
+            return Effect.fail(
+              new PrFilesPayloadError({ prNumber, issue: String(decoded.left.message) })
+            )
+          }
+          const files: Array<GhPrFile> = decoded.right.flat().map((entry) => ({
+            filename: entry.filename,
+            status: entry.status,
+            additions: entry.additions,
+            deletions: entry.deletions,
+            changes: entry.changes,
+            sha: entry.sha ?? null,
+            blobUrl: entry.blob_url ?? null,
+            rawUrl: entry.raw_url ?? null,
+            patch: entry.patch ?? null,
+            previousFilename: entry.previous_filename ?? null
+          }))
+          return Effect.succeed({ files, raw })
+        })
+      )
+  }
+
+  return { fetchPrMetadata, fetchPrFiles }
 }
 
 /** Live layer backed by the GhCli service. */

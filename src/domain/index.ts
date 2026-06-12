@@ -1,4 +1,4 @@
 /**
  * Domain module re-exports.
  */
-export type { GhPrMetadata } from "./types.ts"
+export type { GhPrFile, GhPrMetadata } from "./types.ts"
