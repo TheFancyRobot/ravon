@@ -5,13 +5,14 @@ contract_version: 1
 title: Implement GhCli safe process wrapper
 step_id: STEP-01-04
 phase: '[[02_Phases/Phase_01_foundation_and_cli_core/Phase|Phase 01 foundation and cli core]]'
-status: planned
+status: done
 owner: ''
 created: '2026-06-12'
 updated: '2026-06-12'
 depends_on:
   - '[[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_03_implement-doctor-command-and-preflight-checks|Step 03 implement-doctor-command-and-preflight-checks]]'
-related_sessions: []
+related_sessions:
+  - '[[05_Sessions/Session_2026-06-12_step-01-04-ghcli-wrapper|Session 2026-06-12 STEP-01-04 GhCli wrapper]]'
 related_bugs: []
 tags:
   - agent-vault
@@ -44,10 +45,10 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Agent-Managed Snapshot
 
 <!-- AGENT-START:step-agent-managed-snapshot -->
-- Status: planned
+- Status: done
 - Current owner: 
 - Last touched: 2026-06-12
-- Next action: Read [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_04_implement-ghcli-safe-process-wrapper/Execution_Brief|Execution Brief]] and [[02_Phases/Phase_01_foundation_and_cli_core/Steps/Step_04_implement-ghcli-safe-process-wrapper/Validation_Plan|Validation Plan]].
+- Next action: None — step complete and validated. Next ready step is STEP-01-05.
 <!-- AGENT-END:step-agent-managed-snapshot -->
 
 ## Human Notes
@@ -57,7 +58,7 @@ Use this note as a thin index for one executable step. Keep detail in companion 
 ## Session History
 
 <!-- AGENT-START:step-session-history -->
-- No sessions yet.
+- [[05_Sessions/Session_2026-06-12_step-01-04-ghcli-wrapper|Session 2026-06-12 STEP-01-04 GhCli wrapper]] — implemented and validated; step done.
 <!-- AGENT-END:step-session-history -->
 
 ## Related Notes
